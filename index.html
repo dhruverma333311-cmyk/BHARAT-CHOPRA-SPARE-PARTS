@@ -1,0 +1,479 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+
+    <title>Bharat Chopra Yamaha | RX100 & RX135 Spare Parts</title>
+
+    <meta name="description" content="Yamaha RX100 and RX135 genuine spare parts. Explore engine parts, electrical parts, body parts and more.">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =====================================
+         PAGE 1 : ENGINE INTRO
+    ====================================== -->
+
+    <section id="introPage" class="intro-page">
+
+        <div class="intro-background"></div>
+
+        <!-- FADED RX100 BACKGROUND IMAGE -->
+        <div class="intro-bike-background" aria-hidden="true"></div>
+
+        <div class="intro-particles" id="introParticles"></div>
+
+        <div class="intro-top">
+            <span class="intro-line"></span>
+            <p>YAMAHA PERFORMANCE SERIES</p>
+            <span class="intro-line"></span>
+        </div>
+
+        <div class="intro-content">
+
+            <p class="intro-small-title">WELCOME TO THE LEGEND</p>
+
+            <h1 class="intro-heading">
+                RX100
+                <span>PERFORMANCE GARAGE</span>
+            </h1>
+
+            <div class="speedometer-container">
+
+                <svg id="speedometer" viewBox="0 0 500 310">
+
+                    <defs>
+                        <linearGradient id="meterGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#ff3c00"/>
+                            <stop offset="100%" stop-color="#ff9d00"/>
+                        </linearGradient>
+
+                        <filter id="meterGlow">
+                            <feGaussianBlur stdDeviation="5" result="blur"/>
+                            <feMerge>
+                                <feMergeNode in="blur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                    </defs>
+
+                    <path
+                        d="M 65 245 A 185 185 0 0 1 435 245"
+                        fill="none"
+                        stroke="#292929"
+                        stroke-width="13"
+                        stroke-linecap="round"
+                    />
+
+                    <path
+                        id="meterProgress"
+                        d="M 65 245 A 185 185 0 0 1 435 245"
+                        fill="none"
+                        stroke="url(#meterGradient)"
+                        stroke-width="13"
+                        stroke-linecap="round"
+                        filter="url(#meterGlow)"
+                    />
+
+                    <g id="meterMarks"></g>
+
+                    <g id="speedNeedle">
+                        <line
+                            x1="250"
+                            y1="245"
+                            x2="250"
+                            y2="82"
+                            stroke="#ff4b00"
+                            stroke-width="5"
+                            stroke-linecap="round"
+                        />
+                        <circle cx="250" cy="245" r="13" fill="#ff4b00"/>
+                        <circle cx="250" cy="245" r="6" fill="#ffffff"/>
+                    </g>
+
+                    <text
+                        x="250"
+                        y="285"
+                        text-anchor="middle"
+                        fill="#ffffff"
+                        font-size="19"
+                        letter-spacing="5"
+                    >KM/H</text>
+
+                </svg>
+
+                <div class="speed-display">
+                    <span id="speedValue">000</span>
+                    <small>KM/H</small>
+                </div>
+
+            </div>
+
+            <div class="intro-brand">
+                <span>YAMAHA</span>
+                <h2>RX 100</h2>
+                <p>THE LEGEND NEVER DIES</p>
+            </div>
+
+            <div class="intro-buttons">
+
+                <button id="startEngineBtn" class="engine-button">
+                    <span class="button-icon">▶</span>
+                    START ENGINE
+                </button>
+
+            </div>
+
+            <p class="intro-status" id="engineStatus">
+                SYSTEM READY — WAITING FOR IGNITION
+            </p>
+
+        </div>
+
+        <div class="intro-bottom">
+            <span>EST. 1985</span>
+            <span>PURE PERFORMANCE</span>
+            <span>YAMAHA RX SERIES</span>
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         PAGE 2 : MAIN SPARE PARTS WEBSITE
+    ====================================== -->
+
+    <main id="mainPage" class="main-page hidden">
+
+        <!-- HEADER -->
+
+        <header class="main-header" id="home">
+
+            <div class="header-brand">
+                <span class="brand-symbol">Y</span>
+
+                <div>
+                    <h2>BHARAT CHOPRA</h2>
+                    <p>YAMAHA SPARE PARTS</p>
+                </div>
+            </div>
+
+            <nav class="main-navigation">
+                <a href="#home">HOME</a>
+                <a href="#categories">CATEGORIES</a>
+                <a href="#products">PRODUCTS</a>
+                <a href="#contact">CONTACT</a>
+            </nav>
+
+            <button class="mobile-menu-button" id="mobileMenuBtn" aria-label="Open menu">
+                ☰
+            </button>
+
+        </header>
+
+
+        <!-- HERO SECTION -->
+
+        <section class="hero-section">
+
+            <div class="hero-background"></div>
+
+            <div class="hero-content">
+
+                <p class="hero-label">
+                    <span></span> THE ORIGINAL LEGEND
+                </p>
+
+                <h1>
+                    THE LEGEND
+                    <span>RETURNS</span>
+                </h1>
+
+                <p class="hero-description">
+                    YAMAHA RX 100 / RX135 — ALL SPARE PARTS
+                </p>
+
+                <p class="hero-subdescription">
+                    Quality parts. Legendary performance.
+                    Keep your machine alive.
+                </p>
+
+                <div class="model-selection">
+
+                    <button class="model-button active" data-model="RX100">
+                        YAMAHA RX100
+                    </button>
+
+                    <button class="model-button" data-model="RX135">
+                        YAMAHA RX135
+                    </button>
+
+                </div>
+
+                <a href="#products" class="hero-button">
+                    EXPLORE SPARE PARTS →
+                </a>
+
+            </div>
+
+            <div class="hero-side-text">
+                RX SERIES — PERFORMANCE NEVER ENDS
+            </div>
+
+        </section>
+
+
+        <!-- SEARCH SECTION -->
+
+        <section class="search-section">
+
+            <div class="search-heading">
+                <p>FIND YOUR PART</p>
+                <h2>SEARCH <span>SPARE PARTS</span></h2>
+            </div>
+
+            <div class="search-box">
+                <span class="search-icon">⌕</span>
+
+                <input
+                    type="search"
+                    id="productSearch"
+                    placeholder="Search parts, product name or part number..."
+                    autocomplete="off"
+                >
+
+                <button id="searchButton">SEARCH</button>
+            </div>
+
+        </section>
+
+
+        <!-- CATEGORIES -->
+
+        <section class="categories-section" id="categories">
+
+            <div class="section-heading">
+                <div>
+                    <p class="section-label">EXPLORE OUR COLLECTION</p>
+                    <h2>PARTS <span>CATEGORIES</span></h2>
+                </div>
+
+                <span class="section-number">01 / 08</span>
+            </div>
+
+            <div class="category-grid" id="categoryGrid">
+
+                <!-- Categories will be created using JavaScript -->
+
+            </div>
+
+        </section>
+
+
+        <!-- PRODUCTS -->
+
+        <section class="products-section" id="products">
+
+            <div class="section-heading">
+                <div>
+                    <p class="section-label">GENUINE QUALITY COMPONENTS</p>
+                    <h2>OUR <span>PRODUCTS</span></h2>
+                </div>
+
+                <span class="section-number">02 / COLLECTION</span>
+            </div>
+
+            <div class="product-toolbar">
+
+                <div class="selected-model">
+                    MODEL:
+                    <strong id="selectedModelText">YAMAHA RX100</strong>
+                </div>
+
+                <button id="clearFiltersBtn" class="clear-filter-button">
+                    CLEAR FILTERS ×
+                </button>
+
+            </div>
+
+            <div class="active-filter" id="activeFilter">
+                ALL PRODUCTS
+            </div>
+
+            <div class="product-grid" id="productGrid">
+
+                <!-- Product cards will be created using JavaScript -->
+
+            </div>
+
+            <div class="no-products hidden" id="noProducts">
+                <h3>NO PRODUCTS FOUND</h3>
+                <p>Try another search or select a different category.</p>
+            </div>
+
+        </section>
+
+
+        <!-- NEW ARRIVALS -->
+
+        <section class="new-arrivals-section">
+
+            <div class="new-arrivals-content">
+                <p class="section-label">FRESH STOCK • NEW COLLECTION</p>
+
+                <h2>
+                    NEW
+                    <span>ARRIVALS</span>
+                </h2>
+
+                <p>
+                    Discover the latest spare parts for your
+                    Yamaha RX100 and RX135.
+                </p>
+
+                <a href="#products" class="hero-button">
+                    VIEW COLLECTION →
+                </a>
+            </div>
+
+            <div class="new-arrivals-decoration">
+                <span>RX</span>
+                <span>100</span>
+            </div>
+
+        </section>
+
+
+        <!-- CONTACT -->
+
+        <section class="contact-section" id="contact">
+
+            <div class="section-heading">
+                <div>
+                    <p class="section-label">WE ARE HERE TO HELP</p>
+                    <h2>GET IN <span>TOUCH</span></h2>
+                </div>
+            </div>
+
+            <div class="contact-content">
+
+                <div class="contact-info">
+
+                    <h3>BHARAT CHOPRA YAMAHA</h3>
+
+                    <p>
+                        Looking for Yamaha RX100 or RX135 spare parts?
+                        Contact us for product enquiries and availability.
+                    </p>
+
+                    <div class="contact-detail">
+                        <span>SHOP OWNER CONTACT</span>
+                        <strong>+91 87085 37298</strong>
+                    </div>
+
+                    <div class="contact-detail">
+                        <span>PRODUCT RANGE</span>
+                        <strong>YAMAHA RX100 / RX135</strong>
+                    </div>
+
+                </div>
+
+                <div class="contact-actions">
+
+                    <a
+                        href="https://wa.me/918708537298"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="whatsapp-button"
+                    >
+                        WHATSAPP US ↗
+                    </a>
+
+                    <a href="tel:+918708537298" class="call-button">
+                        CALL NOW ☎
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="main-footer">
+
+            <div class="footer-brand">
+                <h2>BHARAT CHOPRA <span>YAMAHA</span></h2>
+                <p>KEEPING THE RX LEGEND ALIVE.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="#home">HOME</a>
+                <a href="#categories">CATEGORIES</a>
+                <a href="#products">PRODUCTS</a>
+                <a href="#contact">CONTACT</a>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© <span id="currentYear"></span> BHARAT CHOPRA YAMAHA. ALL RIGHTS RESERVED.</p>
+                <p>BUILT FOR THE RX LEGEND.</p>
+            </div>
+
+            <!-- WEBSITE DEVELOPER CREDIT -->
+
+            <div class="developer-credit">
+                <p>WEB-DEVELOPER: DHRUV VERMA</p>
+
+                <a
+                    href="https://wa.me/917015205625"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    WHATSAPP: 7015205625
+                </a>
+            </div>
+
+        </footer>
+
+    </main>
+
+
+    <!-- =====================================
+         PRODUCT IMAGE LIGHTBOX
+    ====================================== -->
+
+    <div class="image-lightbox hidden" id="imageLightbox">
+
+        <button class="lightbox-close" id="lightboxClose" aria-label="Close image">
+            ×
+        </button>
+
+        <button class="lightbox-prev" id="lightboxPrev" aria-label="Previous image">
+            ‹
+        </button>
+
+        <div class="lightbox-content">
+            <img id="lightboxImage" src="" alt="Product image">
+            <p id="lightboxCaption"></p>
+        </div>
+
+        <button class="lightbox-next" id="lightboxNext" aria-label="Next image">
+            ›
+        </button>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
+</body>
+</html>
