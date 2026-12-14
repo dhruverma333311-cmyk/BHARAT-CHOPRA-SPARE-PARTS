@@ -118,6 +118,7 @@ a {
         transform: translate(-50%, -50%) scale(0.95);
         opacity: 0.5;
     }
+
     50% {
         transform: translate(-50%, -50%) scale(1.08);
         opacity: 1;
@@ -384,6 +385,7 @@ a {
         opacity: 0;
         transform: translateY(20px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -395,6 +397,7 @@ a {
         opacity: 0;
         transform: translateY(25px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -406,6 +409,7 @@ a {
         opacity: 0;
         transform: translateY(-20px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -884,7 +888,9 @@ a {
     margin-bottom: 22px;
 }
 
-/* PRODUCT CARDS */
+/* =========================================
+   PRODUCT CARDS
+========================================= */
 
 .product-grid {
     display: grid;
@@ -907,6 +913,8 @@ a {
     box-shadow: 0 15px 35px rgba(0,0,0,0.5);
 }
 
+/* PRODUCT IMAGE AREA */
+
 .product-image-wrapper {
     width: 100%;
     height: 245px;
@@ -915,6 +923,7 @@ a {
     background:
         radial-gradient(circle, #242424, #101010);
     cursor: zoom-in;
+    isolation: isolate;
 }
 
 .product-image-wrapper img {
@@ -930,10 +939,13 @@ a {
     transform: scale(1.08);
 }
 
+/* PRODUCT MODEL TAG */
+
 .product-model-tag {
     position: absolute;
     top: 13px;
     left: 13px;
+    z-index: 4;
     padding: 7px 11px;
     color: white;
     background: var(--red);
@@ -942,10 +954,13 @@ a {
     letter-spacing: 1px;
 }
 
+/* IMAGE ZOOM ICON */
+
 .product-image-zoom {
     position: absolute;
     right: 12px;
     bottom: 12px;
+    z-index: 4;
     padding: 8px 11px;
     color: white;
     background: rgba(0,0,0,0.75);
@@ -953,6 +968,125 @@ a {
     font-size: 18px;
     pointer-events: none;
 }
+
+/* =========================================
+   NEW — PRODUCT IMAGE GALLERY ARROWS
+========================================= */
+
+/*
+   These controls are shown only for products
+   which have more than one product photograph.
+*/
+
+.product-gallery-arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 5;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 48px;
+
+    transform: translateY(-50%);
+
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 4px;
+
+    background: rgba(5,5,5,0.78);
+    color: #ffffff;
+
+    font-family: Arial, sans-serif;
+    font-size: 29px;
+    line-height: 1;
+
+    opacity: 0.85;
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease,
+        color 0.25s ease,
+        opacity 0.25s ease,
+        transform 0.25s ease;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+.product-gallery-prev {
+    left: 10px;
+}
+
+.product-gallery-next {
+    right: 10px;
+}
+
+.product-gallery-arrow:hover {
+    background: var(--red);
+    border-color: var(--red);
+    color: #ffffff;
+    opacity: 1;
+}
+
+.product-gallery-prev:hover {
+    transform: translateY(-50%) translateX(-2px);
+}
+
+.product-gallery-next:hover {
+    transform: translateY(-50%) translateX(2px);
+}
+
+.product-gallery-arrow:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 3px;
+}
+
+/* GALLERY PHOTO COUNTER */
+
+.product-gallery-counter {
+    position: absolute;
+    left: 50%;
+    bottom: 13px;
+    z-index: 4;
+
+    transform: translateX(-50%);
+
+    padding: 6px 11px;
+
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 20px;
+
+    background: rgba(0,0,0,0.78);
+    color: #ffffff;
+
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    letter-spacing: 1px;
+
+    pointer-events: none;
+}
+
+/* IMAGE CHANGE ANIMATION */
+
+.product-image-wrapper img.gallery-image-changing {
+    animation: galleryImageReveal 0.3s ease;
+}
+
+@keyframes galleryImageReveal {
+    from {
+        opacity: 0.55;
+        transform: scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* PRODUCT INFORMATION */
 
 .product-info {
     padding: 20px;
@@ -1015,6 +1149,10 @@ a {
     font-size: 19px !important;
 }
 
+/* =========================================
+   PRODUCT ACTION BUTTONS
+========================================= */
+
 .product-actions {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -1022,35 +1160,86 @@ a {
     margin-top: 20px;
 }
 
-.product-actions a {
+.product-actions a,
+.product-actions button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 43px;
     padding: 12px 5px;
+
     text-align: center;
+
     font-family: 'Orbitron', sans-serif;
     font-size: 9px;
     font-weight: 700;
     letter-spacing: 1px;
-    transition: 0.3s;
+
+    border: 1px solid transparent;
+    border-radius: 2px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
 }
+
+/* WHATSAPP INQUIRY BUTTON */
 
 .enquire-button {
     background: #087c42;
+    border-color: #087c42 !important;
     color: white;
 }
 
 .enquire-button:hover {
     background: #0aa85a;
+    border-color: #0aa85a !important;
     transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(10,168,90,0.2);
 }
+
+/* BUY NOW BUTTON */
+
+.buy-now-button {
+    background: linear-gradient(135deg, #ffb000, #ff8500);
+    border-color: #ffb000 !important;
+    color: #090909;
+    font-weight: 900;
+}
+
+.buy-now-button:hover {
+    background: linear-gradient(135deg, #ffd04a, #ff9d00);
+    border-color: #ffd04a !important;
+    color: #000000;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 18px rgba(255,133,0,0.25);
+}
+
+.product-actions a:focus-visible,
+.product-actions button:focus-visible {
+    outline: 2px solid var(--white);
+    outline-offset: 3px;
+}
+
+/* OLD CALL BUTTON — KEEP COMPATIBILITY */
 
 .product-call-button {
     background: transparent;
-    border: 1px solid var(--red);
+    border: 1px solid var(--red) !important;
     color: white;
 }
 
 .product-call-button:hover {
     background: var(--red);
 }
+
+/* NO PRODUCTS MESSAGE */
 
 .no-products {
     padding: 70px 20px;
@@ -1069,7 +1258,9 @@ a {
     color: #888;
 }
 
-/* NEW ARRIVALS */
+/* =========================================
+   NEW ARRIVALS
+========================================= */
 
 .new-arrivals-section {
     min-height: 340px;
@@ -1121,7 +1312,9 @@ a {
     display: block;
 }
 
-/* CONTACT */
+/* =========================================
+   CONTACT
+========================================= */
 
 .contact-section {
     padding: 85px 8%;
@@ -1205,7 +1398,9 @@ a {
     background: var(--red);
 }
 
-/* FOOTER */
+/* =========================================
+   FOOTER
+========================================= */
 
 .main-footer {
     padding: 45px 7% 20px;
@@ -1627,6 +1822,43 @@ a {
     .lightbox-content {
         width: 85vw;
     }
+
+    /* PRODUCT GALLERY ON MOBILE */
+
+    .product-gallery-arrow {
+        width: 35px;
+        height: 44px;
+        font-size: 26px;
+        opacity: 1;
+    }
+
+    .product-gallery-prev {
+        left: 7px;
+    }
+
+    .product-gallery-next {
+        right: 7px;
+    }
+
+    .product-gallery-counter {
+        bottom: 10px;
+        font-size: 8px;
+        padding: 5px 9px;
+    }
+
+    /* PRODUCT BUTTONS ON MOBILE */
+
+    .product-actions {
+        gap: 8px;
+    }
+
+    .product-actions a,
+    .product-actions button {
+        min-height: 42px;
+        padding: 10px 4px;
+        font-size: 8px;
+        letter-spacing: 0.5px;
+    }
 }
 
 /* =========================================
@@ -1649,12 +1881,20 @@ a {
         font-size: 8px;
     }
 
-    .product-actions a {
-        font-size: 8px;
+    .product-actions a,
+    .product-actions button {
+        font-size: 7px;
+        letter-spacing: 0;
     }
 
     .hero-content h1 {
         font-size: 39px;
+    }
+
+    .product-gallery-arrow {
+        width: 32px;
+        height: 40px;
+        font-size: 24px;
     }
 }
 
@@ -2025,3 +2265,55 @@ a {
         transition: none;
     }
 }
+
+/* =========================================
+   FINAL GALLERY AND BUTTON SAFETY
+========================================= */
+
+/* Keep gallery controls above the product photo. */
+
+.product-image-wrapper .product-gallery-arrow,
+.product-image-wrapper .product-gallery-counter {
+    pointer-events: auto;
+}
+
+.product-image-wrapper .product-gallery-counter {
+    pointer-events: none;
+}
+
+/* Prevent button text from breaking awkwardly. */
+
+.product-actions a,
+.product-actions button {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+/* Ensure product images stay within their cards. */
+
+.product-image-wrapper img {
+    max-width: 100%;
+}
+
+/* Disabled gallery controls, when required. */
+
+.product-gallery-arrow:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+/* Lightbox image stays centered on smaller screens. */
+
+.lightbox-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox-content img {
+    display: block;
+    margin: 0 auto;
+}
+
+/* END OF STYLE.CSS */

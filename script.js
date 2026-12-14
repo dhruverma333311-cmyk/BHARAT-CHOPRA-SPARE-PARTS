@@ -19,22 +19,27 @@ let selectedCategory = "ALL";
 let searchText = "";
 
 let visibleProducts = [];
-let lightboxIndex = 0;
+
+let lightboxProduct = null;
+let lightboxImageIndex = 0;
 
 let audioContext = null;
 let engineOscillators = [];
 let engineGain = null;
 let engineStarted = false;
 
+let lightboxTouchStartX = 0;
+
 
 /* =====================================================
    2. PRODUCT DATABASE
-
-   Photos are loaded through image links.
-   More products and photo links can be added here.
 ===================================================== */
 
 const products = [
+
+    /* ---------------------------------------------
+       EXISTING PRODUCTS — RX100
+    --------------------------------------------- */
 
     {
         id: 1,
@@ -144,6 +149,10 @@ const products = [
         image: "https://imgbasket.com/i/ksyFS4gOyYAJoecXjoFeew.jpg"
     },
 
+    /* ---------------------------------------------
+       EXISTING PRODUCT — RX135
+    --------------------------------------------- */
+
     {
         id: 10,
         name: "Cylinder Block",
@@ -154,6 +163,107 @@ const products = [
         weight: "2.4–2.6 kg",
         price: 9500,
         image: "https://imgbasket.com/i/eUGkH7oPAohfL8HDp4qUwA.jpg"
+    },
+
+    /* ---------------------------------------------
+       NEW PRODUCTS — RX100
+    --------------------------------------------- */
+
+    {
+        id: 11,
+        name: "Head Light",
+        model: "RX100",
+        category: "Electric Parts",
+        description: "RX100 headlight assembly",
+        code: "36L-H4115-V0",
+        weight: "400g–500g",
+        price: 800,
+
+        images: [
+            "https://imgbasket.com/i/CM_YpO1kXkyO_iYl7PjdZg.png",
+            "https://imgbasket.com/i/0T-7b4JCvQ0LAB49YVu23Q.png"
+        ],
+
+        image: "https://imgbasket.com/i/CM_YpO1kXkyO_iYl7PjdZg.png"
+    },
+
+    {
+        id: 12,
+        name: "Fuel Tank",
+        model: "RX100",
+        category: "Body Parts",
+        description: "Steel tank | Approx. 10–10.5 L | Black and other colours available",
+        code: "36L-F4100-00-H9",
+        weight: "6–7 kg",
+        price: 3200,
+        image: "https://imgbasket.com/i/UKR0Sq5CBHWFC1u-nbuWHQ.png"
+    },
+
+    {
+        id: 13,
+        name: "Butterfly Leg Guard",
+        model: "RX100",
+        category: "Body Parts",
+        description: "Steel butterfly-style leg guard",
+        code: "NAH0800",
+        weight: "1.9–2.8 kg",
+        price: 1500,
+
+        images: [
+            "https://imgbasket.com/i/c09FdJk2tMdqafF1t8NJgA.png",
+            "https://imgbasket.com/i/6qHfhfBocY7oiH_76VCBPQ.png",
+            "https://imgbasket.com/i/eYZK_qUbOjkG_V0XCVOpAA.png"
+        ],
+
+        image: "https://imgbasket.com/i/c09FdJk2tMdqafF1t8NJgA.png"
+    },
+
+    {
+        id: 14,
+        name: "Wiring",
+        model: "RX100",
+        category: "Electric Parts",
+        description: "RX100 wiring assembly",
+        code: "36L-H2590-00",
+        weight: "250–300g",
+        price: 1500,
+        image: "https://imgbasket.com/i/Ta5dCGj7nfJMUs-B97n2AQ.png"
+    },
+
+    {
+        id: 15,
+        name: "Battery Charger",
+        model: "RX100",
+        category: "Electric Parts",
+        description: "RX100 battery charging unit",
+        code: "36L-H1960-V0",
+        weight: "200–300g",
+        price: 750,
+        image: "https://imgbasket.com/i/CxRminuE_TpFghjE846Uaw.png"
+    },
+
+    {
+        id: 16,
+        name: "Handlebar",
+        model: "RX100",
+        category: "Controls",
+        description: "RX100 replacement handlebar",
+        code: "36L-F6111-00",
+        weight: "1.0–1.5 kg",
+        price: 800,
+        image: "https://imgbasket.com/i/VFUDK-XLHRaYxG2DYwCRIg.png"
+    },
+
+    {
+        id: 17,
+        name: "Front Mudguard",
+        model: "RX100",
+        category: "Body Parts",
+        description: "Steel front mudguard",
+        code: "36L-F1510-00",
+        weight: "900g–1,000g",
+        price: 1500,
+        image: "https://imgbasket.com/i/mdPTO7HH-IzVxH5RWdj6bg.png"
     }
 
 ];
@@ -172,21 +282,21 @@ const categories = [
     },
 
     {
-        name: "Electrical",
+        name: "Electric Parts",
         icon: "⚡",
-        description: "Headlight, tail light, wiring, ignition and electrical parts."
+        description: "Headlight, wiring, battery charger and electrical parts."
     },
 
     {
         name: "Body Parts",
         icon: "🏍",
-        description: "Mudguards, side panels, seat, tank and body fittings."
+        description: "Fuel tank, mudguards, leg guards and body fittings."
     },
 
     {
-        name: "Brake & Controls",
+        name: "Controls",
         icon: "◉",
-        description: "Brake shoes, levers, cables, gear lever and controls."
+        description: "Handlebars, levers, cables and control components."
     },
 
     {
@@ -257,7 +367,29 @@ const mainNavigation = document.querySelector(".main-navigation");
 
 
 /* =====================================================
-   5. SPEEDOMETER MARKS
+   5. PRODUCT IMAGE HELPERS
+===================================================== */
+
+function getProductImages(product) {
+
+    if (
+        Array.isArray(product.images) &&
+        product.images.length > 0
+    ) {
+        return product.images;
+    }
+
+    if (product.image) {
+        return [product.image];
+    }
+
+    return [];
+
+}
+
+
+/* =====================================================
+   6. SPEEDOMETER MARKS
 ===================================================== */
 
 function createSpeedometerMarks() {
@@ -348,7 +480,7 @@ function updateSpeedometer(speed) {
 
 
 /* =====================================================
-   6. ENGINE SOUND
+   7. ENGINE SOUND
    Generated using Web Audio API
 ===================================================== */
 
@@ -371,14 +503,11 @@ function startEngineSound() {
 
             engineGain.gain.value = 0;
 
-            engineGain.connect(audioContext.destination);
-
             const masterFilter = audioContext.createBiquadFilter();
 
             masterFilter.type = "lowpass";
             masterFilter.frequency.value = 650;
 
-            engineGain.disconnect();
             engineGain.connect(masterFilter);
             masterFilter.connect(audioContext.destination);
 
@@ -477,7 +606,7 @@ function stopEngineSound() {
 
 
 /* =====================================================
-   7. SPEEDOMETER ANIMATION
+   8. SPEEDOMETER ANIMATION
 ===================================================== */
 
 function animateEngine() {
@@ -545,8 +674,6 @@ function animateEngine() {
 
             stopEngineSound();
 
-            // Animation complete hone ke exactly 2 seconds baad
-            // automatically Page 2 open hogi.
             setTimeout(() => {
 
                 openMainPage();
@@ -563,7 +690,7 @@ function animateEngine() {
 
 
 /* =====================================================
-   8. INTRO TO MAIN PAGE
+   9. INTRO TO MAIN PAGE
 ===================================================== */
 
 function openMainPage() {
@@ -592,7 +719,7 @@ function openMainPage() {
 
 
 /* =====================================================
-   9. CATEGORY RENDERING
+   10. CATEGORY RENDERING
 ===================================================== */
 
 function renderCategories() {
@@ -631,9 +758,14 @@ function renderCategories() {
             renderCategories();
             renderProducts();
 
-            document.getElementById("products").scrollIntoView({
-                behavior: "smooth"
-            });
+            const productsSection =
+                document.getElementById("products");
+
+            if (productsSection) {
+                productsSection.scrollIntoView({
+                    behavior: "smooth"
+                });
+            }
 
         });
 
@@ -645,7 +777,7 @@ function renderCategories() {
 
 
 /* =====================================================
-   10. PRODUCT FILTERING
+   11. PRODUCT FILTERING
 ===================================================== */
 
 function getFilteredProducts() {
@@ -665,7 +797,9 @@ function getFilteredProducts() {
             product.model,
             product.category,
             product.description,
-            product.code
+            product.code,
+            product.weight,
+            product.price
 
         ].join(" ").toLowerCase();
 
@@ -684,7 +818,201 @@ function getFilteredProducts() {
 
 
 /* =====================================================
-   11. PRODUCT CARD CREATION
+   12. PRODUCT IMAGE GALLERY
+===================================================== */
+
+function createProductGallery(product, card) {
+
+    const imageWrapper =
+        card.querySelector(".product-image-wrapper");
+
+    const image =
+        imageWrapper.querySelector("img");
+
+    const images = getProductImages(product);
+
+    let currentImageIndex = 0;
+
+    let counter = null;
+
+    /*
+       Show arrows and counter only when
+       a product has multiple photographs.
+    */
+
+    if (images.length > 1) {
+
+        const previousButton = document.createElement("button");
+
+        previousButton.type = "button";
+        previousButton.className =
+            "product-gallery-arrow product-gallery-prev";
+
+        previousButton.setAttribute(
+            "aria-label",
+            "Previous product photo"
+        );
+
+        previousButton.innerHTML = "&#8249;";
+
+        const nextButton = document.createElement("button");
+
+        nextButton.type = "button";
+        nextButton.className =
+            "product-gallery-arrow product-gallery-next";
+
+        nextButton.setAttribute(
+            "aria-label",
+            "Next product photo"
+        );
+
+        nextButton.innerHTML = "&#8250;";
+
+        counter = document.createElement("span");
+
+        counter.className = "product-gallery-counter";
+        counter.setAttribute("aria-live", "polite");
+
+        imageWrapper.appendChild(previousButton);
+        imageWrapper.appendChild(nextButton);
+        imageWrapper.appendChild(counter);
+
+        previousButton.addEventListener("click", (event) => {
+
+            event.preventDefault();
+            event.stopPropagation();
+
+            currentImageIndex =
+                (currentImageIndex - 1 + images.length) %
+                images.length;
+
+            updateGalleryImage();
+
+        });
+
+        nextButton.addEventListener("click", (event) => {
+
+            event.preventDefault();
+            event.stopPropagation();
+
+            currentImageIndex =
+                (currentImageIndex + 1) %
+                images.length;
+
+            updateGalleryImage();
+
+        });
+
+    }
+
+
+    function updateGalleryImage() {
+
+        image.src = images[currentImageIndex];
+
+        image.alt =
+            `${product.name} - Photo ${currentImageIndex + 1}`;
+
+        image.style.display = "block";
+
+        const fallback =
+            imageWrapper.querySelector(".image-error-message");
+
+        if (fallback) {
+            fallback.remove();
+        }
+
+        image.classList.remove("gallery-image-changing");
+
+        // Restart gallery image animation.
+        void image.offsetWidth;
+
+        image.classList.add("gallery-image-changing");
+
+        if (counter) {
+
+            counter.textContent =
+                `${currentImageIndex + 1} / ${images.length}`;
+
+        }
+
+    }
+
+
+    function showImageError() {
+
+        image.style.display = "none";
+
+        let fallback =
+            imageWrapper.querySelector(".image-error-message");
+
+        if (!fallback) {
+
+            fallback = document.createElement("p");
+
+            fallback.className = "image-error-message";
+
+            fallback.textContent =
+                "PRODUCT IMAGE UNAVAILABLE";
+
+            fallback.style.cssText = `
+                position:absolute;
+                inset:0;
+                display:flex;
+                align-items:center;
+                justify-content:center;
+                padding:15px;
+                color:#999;
+                text-align:center;
+                font-family:Orbitron,sans-serif;
+                font-size:10px;
+                letter-spacing:1px;
+            `;
+
+            imageWrapper.appendChild(fallback);
+
+        }
+
+    }
+
+
+    image.addEventListener("error", showImageError);
+
+    image.addEventListener("load", () => {
+
+        image.style.display = "block";
+
+        const fallback =
+            imageWrapper.querySelector(".image-error-message");
+
+        if (fallback) {
+            fallback.remove();
+        }
+
+    });
+
+
+    /*
+       The image opens the enlarged gallery.
+       It starts from the currently selected photo.
+    */
+
+    imageWrapper.addEventListener("click", () => {
+
+        openLightbox(product, currentImageIndex);
+
+    });
+
+
+    if (images.length > 1) {
+        updateGalleryImage();
+    }
+
+}
+
+
+/* =====================================================
+   13. PRODUCT CARD CREATION
 ===================================================== */
 
 function createProductCard(product) {
@@ -694,19 +1022,28 @@ function createProductCard(product) {
     card.className = "product-card";
 
     const message =
-        `Hello, I want to enquire about ${product.name} for ${product.model}. Part Code: ${product.code}.`;
+        `Hello, I want to enquire about ${product.name} for ${product.model}. Part Code: ${product.code}. Price: Rs. ${product.price}.`;
 
     const whatsappLink =
         `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
+
+    const buyMessage =
+        `Hello, I want to buy ${product.name} for ${product.model}. Part Code: ${product.code}. Listed Price: Rs. ${product.price}. Please confirm availability and ordering details.`;
+
+    const buyNowLink =
+        `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(buyMessage)}`;
+
 
     card.innerHTML = `
 
         <div class="product-image-wrapper">
 
             <img
-                src="${product.image}"
+                src="${getProductImages(product)[0] || ""}"
                 alt="${product.name}"
                 loading="lazy"
+                decoding="async"
             >
 
             <span class="product-model-tag">
@@ -763,14 +1100,16 @@ function createProductCard(product) {
                     rel="noopener noreferrer"
                     class="enquire-button"
                 >
-                    WHATSAPP ENQUIRE
+                    WHATSAPP INQUIRY
                 </a>
 
                 <a
-                    href="tel:${PHONE_NUMBER}"
-                    class="product-call-button"
+                    href="${buyNowLink}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="buy-now-button"
                 >
-                    CALL NOW
+                    BUY NOW
                 </a>
 
             </div>
@@ -779,41 +1118,8 @@ function createProductCard(product) {
 
     `;
 
-    const image = card.querySelector("img");
 
-    image.addEventListener("error", () => {
-
-        image.style.display = "none";
-
-        const imageWrapper =
-            card.querySelector(".product-image-wrapper");
-
-        const message = document.createElement("p");
-
-        message.textContent = "PRODUCT IMAGE UNAVAILABLE";
-
-        message.style.cssText = `
-            position:absolute;
-            inset:0;
-            display:flex;
-            align-items:center;
-            justify-content:center;
-            color:#999;
-            font-family:Orbitron,sans-serif;
-            font-size:10px;
-            letter-spacing:1px;
-        `;
-
-        imageWrapper.appendChild(message);
-
-    });
-
-    card.querySelector(".product-image-wrapper")
-        .addEventListener("click", () => {
-
-            openLightbox(product);
-
-        });
+    createProductGallery(product, card);
 
     return card;
 
@@ -821,7 +1127,7 @@ function createProductCard(product) {
 
 
 /* =====================================================
-   12. DISPLAY PRODUCTS
+   14. DISPLAY PRODUCTS
 ===================================================== */
 
 function renderProducts() {
@@ -833,7 +1139,8 @@ function renderProducts() {
     visibleProducts = getFilteredProducts();
 
     if (selectedModelText) {
-        selectedModelText.textContent = `YAMAHA ${selectedModel}`;
+        selectedModelText.textContent =
+            `YAMAHA ${selectedModel}`;
     }
 
     if (activeFilter) {
@@ -877,7 +1184,7 @@ function renderProducts() {
 
 
 /* =====================================================
-   13. MODEL SELECTION
+   15. MODEL SELECTION
 ===================================================== */
 
 function selectModel(model) {
@@ -911,7 +1218,7 @@ function selectModel(model) {
 
 
 /* =====================================================
-   14. SEARCH FUNCTIONALITY
+   16. SEARCH FUNCTIONALITY
 ===================================================== */
 
 function performSearch() {
@@ -945,7 +1252,7 @@ if (searchButton) {
 
 
 /* =====================================================
-   15. CLEAR FILTERS
+   17. CLEAR FILTERS
 ===================================================== */
 
 function clearFilters() {
@@ -971,18 +1278,21 @@ if (clearFiltersBtn) {
 
 
 /* =====================================================
-   16. PRODUCT IMAGE LIGHTBOX
+   18. PRODUCT IMAGE LIGHTBOX
 ===================================================== */
 
-function openLightbox(product) {
+function openLightbox(product, startingImageIndex = 0) {
 
-    const index = visibleProducts.findIndex(
-        (item) => item.id === product.id
+    const images = getProductImages(product);
+
+    if (images.length === 0) return;
+
+    lightboxProduct = product;
+
+    lightboxImageIndex = Math.max(
+        0,
+        Math.min(startingImageIndex, images.length - 1)
     );
-
-    if (index < 0) return;
-
-    lightboxIndex = index;
 
     showLightboxImage();
 
@@ -997,18 +1307,48 @@ function openLightbox(product) {
 
 function showLightboxImage() {
 
-    const product = visibleProducts[lightboxIndex];
+    if (!lightboxProduct) return;
 
-    if (!product) return;
+    const images = getProductImages(lightboxProduct);
+
+    if (images.length === 0) return;
+
+    lightboxImageIndex =
+        (lightboxImageIndex + images.length) % images.length;
 
     if (lightboxImage) {
-        lightboxImage.src = product.image;
-        lightboxImage.alt = product.name;
+
+        lightboxImage.src = images[lightboxImageIndex];
+
+        lightboxImage.alt =
+            `${lightboxProduct.name} - Photo ${lightboxImageIndex + 1}`;
+
     }
 
     if (lightboxCaption) {
+
         lightboxCaption.textContent =
-            `${product.name} — ${product.model}`;
+            `${lightboxProduct.name} — ${lightboxProduct.model} (${lightboxImageIndex + 1}/${images.length})`;
+
+    }
+
+    /*
+       Hide lightbox arrows when a product
+       has only one photograph.
+    */
+
+    if (lightboxPrev) {
+        lightboxPrev.classList.toggle(
+            "hidden",
+            images.length <= 1
+        );
+    }
+
+    if (lightboxNext) {
+        lightboxNext.classList.toggle(
+            "hidden",
+            images.length <= 1
+        );
     }
 
 }
@@ -1024,6 +1364,13 @@ function closeLightbox() {
         lightboxImage.src = "";
     }
 
+    if (lightboxCaption) {
+        lightboxCaption.textContent = "";
+    }
+
+    lightboxProduct = null;
+    lightboxImageIndex = 0;
+
     document.body.style.overflow = "";
 
 }
@@ -1031,11 +1378,15 @@ function closeLightbox() {
 
 function showPreviousImage() {
 
-    if (visibleProducts.length === 0) return;
+    if (!lightboxProduct) return;
 
-    lightboxIndex =
-        (lightboxIndex - 1 + visibleProducts.length) %
-        visibleProducts.length;
+    const images = getProductImages(lightboxProduct);
+
+    if (images.length <= 1) return;
+
+    lightboxImageIndex =
+        (lightboxImageIndex - 1 + images.length) %
+        images.length;
 
     showLightboxImage();
 
@@ -1044,15 +1395,21 @@ function showPreviousImage() {
 
 function showNextImage() {
 
-    if (visibleProducts.length === 0) return;
+    if (!lightboxProduct) return;
 
-    lightboxIndex =
-        (lightboxIndex + 1) % visibleProducts.length;
+    const images = getProductImages(lightboxProduct);
+
+    if (images.length <= 1) return;
+
+    lightboxImageIndex =
+        (lightboxImageIndex + 1) % images.length;
 
     showLightboxImage();
 
 }
 
+
+/* LIGHTBOX BUTTON EVENTS */
 
 if (lightboxClose) {
     lightboxClose.addEventListener("click", closeLightbox);
@@ -1077,11 +1434,54 @@ if (imageLightbox) {
 
     });
 
+
+    /*
+       Mobile swipe support:
+       Swipe left  = next photograph
+       Swipe right = previous photograph
+    */
+
+    imageLightbox.addEventListener("touchstart", (event) => {
+
+        if (event.touches.length === 1) {
+
+            lightboxTouchStartX =
+                event.touches[0].clientX;
+
+        }
+
+    }, { passive: true });
+
+
+    imageLightbox.addEventListener("touchend", (event) => {
+
+        if (!lightboxProduct || event.changedTouches.length !== 1) {
+            return;
+        }
+
+        const touchEndX =
+            event.changedTouches[0].clientX;
+
+        const difference =
+            touchEndX - lightboxTouchStartX;
+
+        if (Math.abs(difference) < 45) {
+            return;
+        }
+
+        if (difference < 0) {
+            showNextImage();
+        } else {
+            showPreviousImage();
+        }
+
+    }, { passive: true });
+
 }
 
 
 /* =====================================================
-   17. KEYBOARD CONTROLS FOR LIGHTBOX
+   19. KEYBOARD CONTROLS FOR LIGHTBOX
 ===================================================== */
 
 document.addEventListener("keydown", (event) => {
@@ -1106,7 +1506,7 @@ document.addEventListener("keydown", (event) => {
 
 
 /* =====================================================
-   18. MOBILE NAVIGATION
+   20. MOBILE NAVIGATION
 ===================================================== */
 
 if (mobileMenuBtn && mainNavigation) {
@@ -1131,7 +1531,7 @@ if (mobileMenuBtn && mainNavigation) {
 
 
 /* =====================================================
-   19. NAVIGATION MODEL BUTTONS
+   21. NAVIGATION MODEL BUTTONS
 ===================================================== */
 
 document.querySelectorAll(".model-button").forEach((button) => {
@@ -1146,7 +1546,7 @@ document.querySelectorAll(".model-button").forEach((button) => {
 
 
 /* =====================================================
-   20. NEW ARRIVALS BUTTON
+   22. NEW ARRIVALS BUTTON
 ===================================================== */
 
 const newArrivalsButton =
@@ -1157,9 +1557,23 @@ if (newArrivalsButton) {
     newArrivalsButton.addEventListener("click", () => {
 
         selectedCategory = "ALL";
+        searchText = "";
+
+        if (productSearch) {
+            productSearch.value = "";
+        }
 
         renderCategories();
         renderProducts();
+
+        const productsSection =
+            document.getElementById("products");
+
+        if (productsSection) {
+            productsSection.scrollIntoView({
+                behavior: "smooth"
+            });
+        }
 
     });
 
@@ -1167,7 +1581,7 @@ if (newArrivalsButton) {
 
 
 /* =====================================================
-   21. INTRO BUTTON EVENTS
+   23. INTRO BUTTON EVENTS
 ===================================================== */
 
 if (startEngineBtn) {
@@ -1178,7 +1592,7 @@ if (startEngineBtn) {
 
 
 /* =====================================================
-   22. FOOTER YEAR
+   24. FOOTER YEAR
 ===================================================== */
 
 const currentYear = document.getElementById("currentYear");
@@ -1191,7 +1605,7 @@ if (currentYear) {
 
 
 /* =====================================================
-   23. INTRO PARTICLES
+   25. INTRO PARTICLES
 ===================================================== */
 
 function createIntroParticles() {
@@ -1233,7 +1647,7 @@ function createIntroParticles() {
 
 
 /* =====================================================
-   24. PARTICLE ANIMATION STYLE
+   26. PARTICLE ANIMATION STYLE
 ===================================================== */
 
 const particleStyle = document.createElement("style");
@@ -1268,7 +1682,7 @@ document.head.appendChild(particleStyle);
 
 
 /* =====================================================
-   25. INITIAL WEBSITE SETUP
+   27. INITIAL WEBSITE SETUP
 ===================================================== */
 
 function initializeWebsite() {
@@ -1291,6 +1705,10 @@ function initializeWebsite() {
 
     console.log(
         "RX100 and RX135 product system ready."
+    );
+
+    console.log(
+        `${products.length} products loaded successfully.`
     );
 
 }
